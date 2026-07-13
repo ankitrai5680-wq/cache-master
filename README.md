@@ -1,5 +1,9 @@
 # Cache-Master
 
+[![CI](https://github.com/ankitrai5680-wq/cache-master/actions/workflows/ci.yml/badge.svg)](https://github.com/ankitrai5680-wq/cache-master/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
+
 **Automated prompt-caching middleware for Claude APIs.** Cache-Master sits between your application and the Anthropic Messages API, restructures every payload so Claude's prompt cache actually hits, and reports the dollars it saved you — turn by turn.
 
 Runs **completely offline out of the box**: a bundled simulator faithfully reproduces the API's cache mechanics (prefix hashing, minimum cacheable sizes, the 4-breakpoint limit, 5-minute TTL with refresh-on-read, and real `usage` accounting), so you can see the middleware working before you spend a cent.
