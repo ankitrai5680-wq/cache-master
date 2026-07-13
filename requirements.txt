@@ -1,0 +1,13 @@
+# Cache-Master — automated prompt-caching middleware for Claude APIs
+#
+# Core runtime dependencies. Note on token counting: Cache-Master ships its own
+# deterministic, fully-offline TokenEstimator (see cache_master_proxy.py) instead
+# of tiktoken. tiktoken is OpenAI's tokenizer — it undercounts Claude tokens by
+# ~15-20% and downloads its BPE files over the network on first use, which would
+# break the "runs completely offline" guarantee of this project.
+
+anthropic>=0.40.0        # official Claude SDK (used when you swap the mock for the real client)
+fastapi>=0.110.0         # optional HTTP middleware layer (server.py)
+uvicorn>=0.29.0          # ASGI server for server.py
+pydantic>=2.6.0          # request/response models for server.py
+colorama>=0.4.6          # cross-platform terminal colors for the demo dashboard
